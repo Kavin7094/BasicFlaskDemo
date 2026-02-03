@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toy Box</title>
+</head>
+<body>
+    <h1>Welcome to the Toy Box</h1>
+
+    <!-- Form to add a toy -->
+    <form action="/toy" method="post">
+        <input type="text" name="name" placeholder="Toy name" required>
+        <input type="text" name="color" placeholder="Toy color" required>
+        <button type="submit">Add Toy</button>
+    </form>
+
+    <h2>All Toys</h2>
+    <ul>
+        {% for toy in toys %}
+            <li>
+                {{ toy.name }} ({{ toy.color }})
+                <a href="/update/{{ toy.id }}">Update</a>
+                <a href="/delete/{{ toy.id }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
